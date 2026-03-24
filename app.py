@@ -108,7 +108,7 @@ MIN_PLANT_CONFIDENCE = _env_float("MIN_PLANT_CONFIDENCE", 0.50)
 PLANT_ACCEPT_KEYWORDS = [
     "cabbage", "broccoli", "cauliflower", "zucchini", "squash", "cucumber", "artichoke",
     "pepper", "cardoon", "mushroom", "strawberry", "orange", "lemon", "fig", "pineapple",
-    "banana", "jackfruit", "custard apple", "pomegranate", "hay", "daisy", "corn",
+    "banana", "jackfruit", "apple", "pomegranate", "hay", "daisy", "corn",
     "acorn", "hip", "buckeye", "fungus", "agaric", "gyromitra", "stinkhorn", "earthstar",
     "hen-of-the-woods", "bolete", "ear", "rapeseed", "lady's slipper", "granny",
     "greenhouse", "leaf", "vegetable", "fruit", "flower", "plant", "potato", "tomato",
@@ -241,10 +241,8 @@ def _is_likely_non_plant(image_tensor):
     # None of top‑K is in plant whitelist -> reject (document, face, bench, etc.)
     return True
 
-# Define transformations for the input image
 transform = transforms.Compose([
-    transforms.Resize(256),
-    transforms.CenterCrop(224),
+    transforms.Resize((224, 224)),
     transforms.ToTensor(),
     transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
 ])

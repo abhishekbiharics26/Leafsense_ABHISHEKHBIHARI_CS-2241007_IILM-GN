@@ -19,13 +19,25 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Frontend build
+# Frontend build output
 leaf-doctor-frontend-main/dist/
 
-# Uploads and temp
+# Uploads and temp runtime files
 uploads/
 *.tmp
 *.temp
+
+# Large model/checkpoint artifacts
+*.pth
+checkpoint_latest.pth
+
+# Generated datasets (local artifacts)
+LeafSense binary dataset/
+leafsense_binary_dataset/
+
+# Local ad-hoc files
+New Text Document.txt
+WhatsApp Image*
 
 # IDE / OS
 .idea/
@@ -34,9 +46,7 @@ uploads/
 .DS_Store
 Thumbs.db
 
-# Large model file (optional: use Git LFS or host elsewhere)
-# efficientnet_plantdoc.pth
-
 # Env files with secrets
+.env
 .env.local
 .env.*.local

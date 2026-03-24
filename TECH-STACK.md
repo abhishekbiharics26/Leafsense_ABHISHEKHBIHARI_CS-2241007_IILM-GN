@@ -50,6 +50,7 @@
 
 ## 4. Summary for Research / Report
 
+- **Dataset:** LeafSense binary dataset (Healthy / Diseased), built from a source folder of labelled leaf images
 - **ML algorithm:** EfficientNet-B0 (Convolutional Neural Network)
 - **Task:** Binary image classification (Healthy leaf / Diseased leaf)
 - **Extra ML use:** ImageNet-pretrained EfficientNet-B0 for “plant vs non-plant” filtering

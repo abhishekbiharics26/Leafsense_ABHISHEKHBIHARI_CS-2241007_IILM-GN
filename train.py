@@ -1,6 +1,7 @@
 """
 Train EfficientNet-B0 for binary leaf disease classification (Healthy vs Diseased)
-using the PlantVillage dataset. Folder names containing "healthy" -> Healthy (1), else -> Diseased (0).
+using the LeafSense binary dataset. Folder names containing "healthy" -> Healthy (1), else -> Diseased (0).
+Build the dataset first: python prepare_leafsense_dataset.py
 Saves weights to efficientnet_plantdoc.pth for use with app.py.
 """
 import os
@@ -16,19 +17,19 @@ from torchvision import transforms
 from PIL import Image
 from timm import create_model
 
-# Default dataset path (PlantVillage: use "color" subfolder)
-DEFAULT_DATASET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plantvillage dataset", "color")
+# Default dataset path: LeafSense binary dataset (build with prepare_leafsense_dataset.py)
+DEFAULT_DATASET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "leafsense_binary_dataset")
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 NUM_CLASSES = 2  # 0 = Diseased, 1 = Healthy (must match app.py)
 
 
 def is_healthy_class(folder_name: str) -> bool:
-    """PlantVillage: folder names like 'Tomato___healthy' -> Healthy; others -> Diseased."""
+    """LeafSense binary: folder 'Healthy' -> 1; 'Diseased' or any other -> 0."""
     return "healthy" in folder_name.lower()
 
 
-class PlantVillageBinary(Dataset):
-    """Load PlantVillage images and map to binary: 0 = Diseased, 1 = Healthy."""
+class LeafSenseBinary(Dataset):
+    """Load LeafSense binary dataset: 0 = Diseased, 1 = Healthy (two folders)."""
 
     def __init__(self, root_dir: str, transform=None, max_per_class: int = None):
         self.root = Path(root_dir)
@@ -85,8 +86,7 @@ class PlantVillageBinary(Dataset):
 def get_transforms():
     """Same preprocessing as app.py for consistency."""
     return transforms.Compose([
-        transforms.Resize(256),
-        transforms.CenterCrop(224),
+        transforms.Resize((224, 224)),
         transforms.ToTensor(),
         transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
     ])
@@ -132,12 +132,12 @@ def evaluate(model, loader, criterion, device):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train EfficientNet-B0 on PlantVillage (binary)")
+    parser = argparse.ArgumentParser(description="Train EfficientNet-B0 on LeafSense binary dataset")
     parser.add_argument(
         "--data",
         type=str,
         default=DEFAULT_DATASET,
-        help=f"Path to PlantVillage folder (default: {DEFAULT_DATASET})",
+        help="Path to LeafSense binary dataset root (default: leafsense_binary_dataset)",
     )
     parser.add_argument("--epochs", type=int, default=5, help="Number of epochs")
     parser.add_argument("--max-per-class", type=int, default=500, help="Max samples per binary class (0 = use all). Default 500 for faster training.")
@@ -164,7 +164,7 @@ def main():
     print(f"Dataset: {args.data}")
 
     transform = get_transforms()
-    full_dataset = PlantVillageBinary(args.data, transform=transform, max_per_class=args.max_per_class or None)
+    full_dataset = LeafSenseBinary(args.data, transform=transform, max_per_class=args.max_per_class or None)
     n_total = len(full_dataset)
     n_val = int(n_total * args.val_ratio)
     n_train = n_total - n_val

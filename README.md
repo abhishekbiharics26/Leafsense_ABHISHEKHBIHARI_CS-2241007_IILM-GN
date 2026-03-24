@@ -57,6 +57,20 @@ Front end source: `leaf-doctor-frontend-main/src/lib/api.ts` (`predictImage()`).
 - Python 3 with: `flask`, `torch`, `torchvision`, `PIL` (Pillow), `timm` (see `requirements.txt`)
 - Model file: `efficientnet_plantdoc.pth` in the project root (same folder as `app.py`)
 
+## Dataset (for training)
+
+LeafSense uses a **binary leaf-disease dataset** (Healthy vs Diseased) built for this project.
+
+1. **Source images:** Obtain a set of labelled leaf images in a source folder with one subfolder per class (e.g. `Tomato___healthy`, `Tomato_early_blight`, …). Place them under `plantvillage dataset/color` (or another folder; see step 2).
+2. **Build the LeafSense dataset:** From the project root, run:
+   ```bash
+   python prepare_leafsense_dataset.py
+   ```
+   This creates `leafsense_binary_dataset/Healthy/` and `leafsense_binary_dataset/Diseased/` by applying the binary labeling rule (folder name contains "healthy" → Healthy, else → Diseased). Optional: `--max-per-class 500` to cap images per class; `--source` and `--output` to change paths.
+3. **Train:** Run `python train.py` (default data path is `leafsense_binary_dataset`).
+
+The original leaf images come from a publicly available collection; our contribution is the binary labeling, subset, and split used for training.
+
 ## Environment variables (backend)
 
 | Variable | Default | Description |

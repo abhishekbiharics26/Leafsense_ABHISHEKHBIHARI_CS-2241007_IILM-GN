@@ -161,9 +161,6 @@ const Index = () => {
 
           {/* Section label */}
           <div className="text-center space-y-1">
-            <p className="text-xs uppercase tracking-[0.2em] font-semibold font-subtitle text-primary">
-              Get Started
-            </p>
             <h2 className="text-xl sm:text-2xl font-heading font-normal text-foreground">
               Upload Your Plant Image
             </h2>

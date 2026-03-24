@@ -26,9 +26,6 @@ export function HowItWorks() {
   return (
     <section className="space-y-6">
       <div className="text-center space-y-2">
-        <p className="text-xs uppercase tracking-[0.2em] font-semibold font-subtitle text-primary">
-          Simple Process
-        </p>
         <h2 className="text-2xl sm:text-3xl font-heading font-normal text-foreground">
           How It Works
         </h2>
